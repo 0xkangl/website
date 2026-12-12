@@ -46,7 +46,7 @@ jobs:
         env:
           WORKERS_SUBDOMAIN: ${{ vars.WORKERS_SUBDOMAIN }}
         run: |
-          site="https://0xkangl-site.${WORKERS_SUBDOMAIN}.workers.dev"
+          site="https://0xkangl-website.${WORKERS_SUBDOMAIN}.workers.dev"
           for attempt in {1..12}; do
             if curl -fsS --max-time 10 "$site/revision.txt" | cmp - dist/revision.txt &&
                curl -fsS --max-time 10 "$site/" | cmp - dist/index.html; then

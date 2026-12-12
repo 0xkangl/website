@@ -1,6 +1,6 @@
 # 用 GitHub Actions 发布到 Cloudflare Workers
 
-[工作流](../.github/workflows/site.yml)从仓库根目录读取 [Wrangler 配置](../wrangler.jsonc)。生产 Worker 名为 `0xkangl-site`，只发布 `dist/` 静态文件，使用默认 workers.dev 地址。没有配置自定义域名、DNS 或服务端脚本。
+[工作流](../.github/workflows/site.yml)从仓库根目录读取 [Wrangler 配置](../wrangler.jsonc)。生产 Worker 名为 `0xkangl-website`，只发布 `dist/` 静态文件，使用默认 workers.dev 地址。没有配置自定义域名、DNS 或服务端脚本。
 
 ## 首次发布准备
 
@@ -11,7 +11,7 @@
 | --- | --- | --- |
 | Secret | `CLOUDFLARE_API_TOKEN` | 仅限目标账户的 Workers Scripts 编辑权限令牌 |
 | Variable | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare 账户 ID |
-| Variable | `WORKERS_SUBDOMAIN` | 仅填写账户子域名，例如地址为 `0xkangl-site.example.workers.dev` 时填写 `example` |
+| Variable | `WORKERS_SUBDOMAIN` | 仅填写账户子域名，例如地址为 `0xkangl-website.example.workers.dev` 时填写 `example` |
 
 ## 发布与核验
 
