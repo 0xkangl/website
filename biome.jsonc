@@ -1,0 +1,5 @@
+{
+  "formatter": { "indentStyle": "space", "lineWidth": 90 },
+  "css": { "formatter": { "enabled": true } },
+  "html": { "formatter": { "enabled": true } }
+}

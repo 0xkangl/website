@@ -1,93 +1,35 @@
-# ==============================================================================
-# site-0xkangl - Makefile
-# ==============================================================================
-
-# --- Variables ----------------------------------------------------------------
-
-APP_NAME        := site-0xkangl
-
-# Colors
-CYAN  := \033[36m
-RESET := \033[0m
-BOLD  := \033[1m
-
 .DEFAULT_GOAL := help
 
-# ==============================================================================
-# HELP
-# ==============================================================================
+.PHONY: help install dev build fmt lint test check release-check deploy
+help: ## 列出可用命令
+	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-.PHONY: help
-help: ## Show this help
-	@echo ""
-	@echo "$(BOLD)site-0xkangl$(RESET)"
-	@echo ""
-	@awk 'BEGIN {FS = ":.*##"} /^[a-zA-Z_-]+:.*?##/ { printf "  $(CYAN)%-20s$(RESET) %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
-	@echo ""
+install: ## 安装锁定依赖和 Chromium
+	npm ci
+	npx playwright install chromium --only-shell
 
-# ==============================================================================
-# BUILD
-# ==============================================================================
+dev: ## 启动本地开发服务器
+	npm run dev
 
-.PHONY: build
-build: ## Build for production
-	@echo "TODO: define build command"
+build: ## 生成静态站点及版本标识
+	npm run build
+	git rev-parse HEAD > dist/revision.txt
 
-# ==============================================================================
-# DEV
-# ==============================================================================
+fmt: ## 应用格式化
+	npm run format
 
-.PHONY: dev
-dev: ## Start dev server
-	@echo "TODO: define dev command"
+lint: ## 检查格式、代码和类型
+	npm run lint
 
-# ==============================================================================
-# DEPENDENCY MANAGEMENT
-# ==============================================================================
+test: build ## 用 Chromium 验证页面和交互
+	npm test
 
-.PHONY: install
-install: ## Install dependencies
-	@echo "TODO: define install command"
+check: lint test ## 运行全部代码和交互检查
 
-# ==============================================================================
-# TESTING
-# ==============================================================================
+release-check: check ## 检查依赖、构建结果和 Workers 配置
+	npm audit --audit-level=high
+	npm run deploy:check
 
-.PHONY: test
-test: ## Run tests
-	$(error $@ is not configured; replace this recipe with the project test command)
-
-# ==============================================================================
-# CODE QUALITY
-# ==============================================================================
-
-.PHONY: lint
-lint: ## Run linter
-	$(error $@ is not configured; replace this recipe with the project lint command)
-
-.PHONY: fmt
-fmt: ## Format code
-	$(error $@ is not configured; replace this recipe with the project formatting command)
-
-.PHONY: check
-check: fmt lint test ## Run all quality checks (fmt + lint + test)
-
-.PHONY: release-check
-release-check: lint test ## Pre-release checks (lint + test)
-
-# ==============================================================================
-# TOOLCHAIN
-# ==============================================================================
-
-.PHONY: tools-check
-tools-check: ## Report Node availability (informational)
-	@echo "Checking tools..."
-	@which node            > /dev/null 2>&1 && echo "  ✓ node"     || echo "  ✗ node     (https://nodejs.org/)"
-
-# ==============================================================================
-# HOUSEKEEPING
-# ==============================================================================
-
-.PHONY: clean
-clean: ## Remove build artifacts and generated files
-	@echo "TODO: define clean command"
+deploy: ## 发布已检查的 dist，不重新构建
+	test -f dist/index.html && test "$$(cat dist/revision.txt)" = "$$(git rev-parse HEAD)"
+	npm run deploy

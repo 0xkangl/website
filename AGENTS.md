@@ -4,7 +4,7 @@ Keep code, contracts and conventions in this single-repository project.
 
 ## Web application
 
-Once the deployment target is chosen, configure it for the web build output and add the release command. Record the target environment, verification and rollback steps in the existing deployment guide (default `docs/deployment.md`). Link the guide here and in the README.
+React 19 + TypeScript + Vite 8, built with Node.js 26 and npm. Cloudflare Workers serves static files from `dist/`. GitHub Actions runs `make release-check` before `make deploy`. See [deployment and rollback](docs/deployment.md).
 
 ## Development Workflow
 
@@ -32,10 +32,9 @@ Define settled terms in [CONTEXT.md](./CONTEXT.md). For domain-driven designs, d
 ## Build & Verification
 
 - `make help` lists targets.
-- `make test` runs project tests once you replace its failing placeholder with the test command.
-- `make check` runs all configured quality checks, including formatting, lint and tests. Wire each applicable prerequisite to its command and remove inapplicable ones. Unconfigured prerequisites fail.
-
-Record the stack, verified commands and coverage here. Use focused checks for local edits and full checks for cross-module changes or releases. On GitHub, mirror working checks in `.github/workflows/`. Add deployment or release workflows once the process is chosen.
+- `make install` installs the locked dependencies and Chromium.
+- `make test` builds the site and runs Playwright against the production preview. Coverage includes navigation, project filtering and destinations, theme persistence, blocked storage, contact links and mobile overflow.
+- `make check` runs Biome, TypeScript and the browser suite. For release checks use `make release-check`, which adds npm audit and Wrangler dry-run.
 
 ## Progress Tracking
 
