@@ -20,6 +20,20 @@ const projects = [
     description: "拖入 SQLite 文件，查看表结构，运行只读 SQL，导出 CSV 或 JSON。",
   },
   {
+    name: "Preflight",
+    kind: "preflight",
+    group: "浏览器工具",
+    url: "https://preflight.omnikit.run/",
+    description: "在网页或命令行检查出口 IP、DNS 和系统时区，找出网络环境中的异常。",
+  },
+  {
+    name: "TabStation",
+    kind: "tabs",
+    group: "浏览器工具",
+    url: "https://tabstation.omnikit.run/",
+    description: "集中管理多个 Chrome 窗口的标签页，一键去重，保存并恢复整组标签页。",
+  },
+  {
     name: "AGENTS",
     kind: "agent",
     group: "AI 编程",

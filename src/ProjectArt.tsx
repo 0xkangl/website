@@ -1,48 +1,80 @@
-type Kind = "kit" | "database" | "agent" | "layers";
+type Kind = keyof typeof illustrations;
 
 function Kit() {
   return (
-    <>
+    <g>
       <defs>
-        <g id="cube" strokeLinejoin="round">
-          <path fill="url(#kit-fill)" d="M0 0 22-12 44 0v25L22 37 0 25Z" />
-          <path fill="currentColor" fillOpacity=".32" d="M0 0 22-12 44 0 22 12Z" />
-          <path fill="url(#dots-kit)" d="M0 0 22 12V37L0 25Z" />
-          <path d="M22 37V12L44 0M5 0l17-9 17 9" fill="none" strokeOpacity=".6" />
-        </g>
+        <path id="dial" d="M43.33-7.64A44 44 0 1 1 7.64-43.33M23.2-23.2 38.48-38.48" />
       </defs>
-      <use href="#cube" x="-22" y="-3" />
-      <use href="#cube" x="-48" y="10" />
-      <use href="#cube" x="4" y="10" />
-      <use href="#cube" x="-22" y="24" />
-      <use href="#cube" x="-48" y="-21" />
-      <use href="#cube" x="4" y="-21" />
-      <use href="#cube" x="-22" y="-7" />
-      <use href="#cube" x="-22" y="-47" />
-    </>
+      <use href="#dial" strokeWidth="14" />
+      <use href="#dial" strokeWidth="11" stroke="url(#kit-fill)" />
+      <use href="#dial" strokeWidth="10" stroke="url(#dots-kit)" />
+      <circle r="17" fill="url(#kit-fill)" />
+      <circle r="13" fill="currentColor" fillOpacity=".55" />
+    </g>
   );
 }
 
 function Database() {
   return (
-    <>
-      {[18, -9, -36].map((y) => (
-        <g key={y} transform={`translate(0 ${y})`}>
-          <path fill="url(#database-fill)" d="M-45 0v21a45 15 0 0 0 90 0V0Z" />
-          <path
-            fill="url(#dots-database)"
-            d="M-45 0v21a45 15 0 0 0 45 15V0Z"
-            stroke="none"
+    <g>
+      <defs>
+        <g id="disks">
+          <ellipse cy="-26" rx="40" ry="18" />
+          <path d="M-40 0C-40 11-22 18 0 18C17.6 18 32.4 13.2 37.6 6.4M-40 26C-40 37-22 44 0 44S40 37 40 26" />
+        </g>
+      </defs>
+      <use href="#disks" strokeWidth="13" />
+      <use href="#disks" strokeWidth="10" stroke="#10181d" />
+      <use href="#disks" strokeWidth="9" stroke="url(#dots-database)" />
+      <circle cx="30" cy="-3.2" r="13" fill="url(#database-fill)" />
+      <circle cx="30" cy="-3.2" r="9" fill="currentColor" fillOpacity=".65" />
+    </g>
+  );
+}
+
+function Preflight() {
+  return (
+    <g strokeLinejoin="round">
+      <defs>
+        <path
+          id="preflight-mark"
+          fillRule="evenodd"
+          d="M-53-43.5h78c27 0 36 24 21 45-9 12-21 18-39 18H-8l-12 24h-27l36-69h-24Z
+             M-2 1.5l12-24h18c6 0 6 6 3 12s-9 12-18 12Z"
+        />
+      </defs>
+      <use href="#preflight-mark" fill="url(#preflight-fill)" />
+      <use href="#preflight-mark" fill="url(#dots-preflight)" />
+      <path d="M-53-16.5h27l-9 18Z" fill="currentColor" fillOpacity=".65" />
+    </g>
+  );
+}
+
+function Tabs() {
+  return (
+    <g>
+      {[-37, 0, 37].map((x) => (
+        <g key={x} transform={`translate(${x} -43)`}>
+          <rect
+            x="-14"
+            width="28"
+            height={x === 0 ? 86 : 36}
+            rx="8"
+            fill="url(#tabs-fill)"
           />
-          <ellipse rx="45" ry="15" fill="url(#database-fill)" />
-          <ellipse rx="44" ry="14" fill="currentColor" opacity=".22" />
-          <path d="M-36 17v5m4-3v5m4-3v5m4-4v5M7 25q12-.4 19-3" strokeWidth="2" />
-          <circle cx="34" cy="19" r="2" fill="currentColor" />
+          <rect
+            x="-10"
+            y="4"
+            width="20"
+            height={x === 0 ? 78 : 28}
+            rx="5"
+            fill="url(#dots-tabs)"
+            strokeOpacity=".5"
+          />
         </g>
       ))}
-      <ellipse cy="-36" rx="36" ry="10" strokeOpacity=".68" />
-      <ellipse cy="-36" rx="25" ry="6" strokeOpacity=".4" />
-    </>
+    </g>
   );
 }
 
@@ -79,7 +111,14 @@ function Layers() {
   );
 }
 
-const illustrations = { kit: Kit, database: Database, agent: Agent, layers: Layers };
+const illustrations = {
+  kit: Kit,
+  database: Database,
+  preflight: Preflight,
+  tabs: Tabs,
+  agent: Agent,
+  layers: Layers,
+};
 
 export function ProjectArt({ kind }: { kind: Kind }) {
   const Illustration = illustrations[kind];

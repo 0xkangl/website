@@ -33,6 +33,8 @@ test("作品链接指向官网或源码，按类别筛选后可恢复全部", as
   const entries = [
     ["OmniKit", "https://omnikit.run", "浏览器工具"],
     ["SQLite Lens", "https://sqlite.omnikit.run", "浏览器工具"],
+    ["Preflight", "https://preflight.omnikit.run", "浏览器工具"],
+    ["TabStation", "https://tabstation.omnikit.run", "浏览器工具"],
     ["AGENTS", "https://github.com/0xkangl/AGENTS", "AI 编程"],
     ["SKILLS", "https://github.com/0xkangl/SKILLS", "AI 编程"],
   ] as const;

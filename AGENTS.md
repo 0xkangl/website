@@ -6,6 +6,10 @@ Keep code, contracts and conventions in this single-repository project.
 
 React 19 + TypeScript + Vite 8, built with Node.js 26 and npm. Cloudflare Workers serves static files from `dist/`. GitHub Actions runs `make release-check` before `make deploy`. See [deployment and rollback](docs/deployment.md).
 
+## Product artwork
+
+When adding or updating a product card, check the product’s official repository or website for its current logo. Redraw its distinctive silhouette and proportions by hand as inline SVG in [ProjectArt.tsx](src/ProjectArt.tsx). Use the portfolio’s neon outlines, dot patterns and individual accent colors. If the product has no identifiable logo, use an original illustration of its purpose. Check the rendered cards on desktop and mobile in both themes.
+
 ## Development Workflow
 
 Follow global engineering guidelines within user and project requirements.
