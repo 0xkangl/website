@@ -103,12 +103,13 @@ function About() {
         <h2>关于我</h2>
         <p>
           我是 Mason Kang，在网上也叫
-          0xkangl。我习惯从自己的工作里找产品灵感。比如，调试时经常要看一段 JSON 或查一个
-          SQLite 文件，我就做了两个可以在浏览器里直接用的工具，让数据留在本机。
+          0xkangl。我喜欢给自己做工具。以前找一篇刚看过的文档，得翻遍好几个浏览器窗口。现在用
+          TabStation 一搜就能找到。排查网络问题时，我会先用 Preflight 检查出口 IP 和 DNS。
         </p>
         <p>
-          最近我在试着让 Codex 和 Claude Code
-          共用一套工程约定，看看它们能不能分工写代码、做测试，再互相检查结果。
+          和 AI
+          一起写代码时，我也不想每次都重复交代同样的事。动手前先确认改动范围，改完后跑测试，这些习惯我都写进了
+          Codex 和 Claude Code 共用的工程约定里。
         </p>
       </div>
       <img src={desk} alt="" width="2048" height="683" loading="lazy" />
