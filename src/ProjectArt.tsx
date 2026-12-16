@@ -78,6 +78,25 @@ function Tabs() {
   );
 }
 
+function RepoLens() {
+  return (
+    <g>
+      <defs>
+        <rect id="repolens-tile" x="-48" y="-48" width="96" height="96" rx="26" />
+        <path id="repolens-mark" d="M-24 26V-10a22 22 0 1 1 22 22h-22M10 10l16 16" />
+      </defs>
+      <use href="#repolens-tile" fill="url(#repolens-fill)" />
+      <use href="#repolens-tile" fill="url(#dots-repolens)" fillOpacity=".3" />
+      <g strokeLinecap="round" strokeLinejoin="round">
+        <use href="#repolens-mark" strokeWidth="11" />
+        <use href="#repolens-mark" stroke="url(#repolens-fill)" strokeWidth="8" />
+        <use href="#repolens-mark" stroke="url(#dots-repolens)" strokeWidth="7" />
+      </g>
+      <circle cx="-2" cy="-10" r="7" fill="currentColor" />
+    </g>
+  );
+}
+
 function Agent() {
   return (
     <g strokeLinejoin="round">
@@ -116,6 +135,7 @@ const illustrations = {
   database: Database,
   preflight: Preflight,
   tabs: Tabs,
+  repolens: RepoLens,
   agent: Agent,
   layers: Layers,
 };

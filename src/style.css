@@ -345,6 +345,9 @@ h2::before {
 .tabs {
   --ink: #ff86bd;
 }
+.repolens {
+  --ink: #b6f285;
+}
 .agent {
   --ink: #ff8543;
 }

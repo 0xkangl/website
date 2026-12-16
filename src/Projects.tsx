@@ -34,6 +34,13 @@ const projects = [
     description: "集中管理多个 Chrome 窗口的标签页，一键去重，保存并恢复整组标签页。",
   },
   {
+    name: "RepoLens",
+    kind: "repolens",
+    group: "浏览器工具",
+    url: "https://repolens.0xkangl.com/",
+    description: "阅读开源项目精选日报，按条件查找项目，查看采用建议和动手验证步骤。",
+  },
+  {
     name: "AGENTS",
     kind: "agent",
     group: "AI 编程",
