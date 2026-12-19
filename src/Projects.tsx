@@ -51,7 +51,7 @@ const projects = [
     name: "SKILLS",
     kind: "layers",
     group: "AI 编程",
-    url: "https://github.com/0xkangl/SKILLS",
+    url: "https://skills.0xkangl.com/",
     description: "把仓库初始化、代码审查和文档维护等流程整理成可按需加载的技能。",
   },
 ] as const;

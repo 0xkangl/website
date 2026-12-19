@@ -36,7 +36,7 @@ test("作品链接指向官网或源码，按类别筛选后可恢复全部", as
     ["Preflight", "https://preflight.omnikit.run", "浏览器工具"],
     ["TabStation", "https://tabstation.omnikit.run", "浏览器工具"],
     ["AGENTS", "https://github.com/0xkangl/AGENTS", "AI 编程"],
-    ["SKILLS", "https://github.com/0xkangl/SKILLS", "AI 编程"],
+    ["SKILLS", "https://skills.0xkangl.com", "AI 编程"],
   ] as const;
 
   await page.goto("/#projects");
